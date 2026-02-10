@@ -1,0 +1,37 @@
+services:
+  daprbackend:
+    build:
+      context: .
+      dockerfile: DaprBackend/Dockerfile
+    networks:
+      - dapr-network
+
+  daprbackend-dapr:
+    image: "daprio/daprd:latest"
+    command: ["./daprd",
+      "--app-id", "daprbackend",
+      "--app-port", "8080"]
+    network_mode: "service:daprbackend"
+    depends_on:
+      - daprbackend
+
+  daprfrontend:
+    build:
+      context: .
+      dockerfile: DaprFrontend/Dockerfile
+    ports:
+      - "5001:8080"
+    networks:
+      - dapr-network
+
+  daprfrontend-dapr:
+    image: "daprio/daprd:latest"
+    command: ["./daprd",
+      "--app-id", "daprfrontend",
+      "--app-port", "8080"]
+    network_mode: "service:daprfrontend"
+    depends_on:
+      - daprfrontend
+
+networks:
+  dapr-network:

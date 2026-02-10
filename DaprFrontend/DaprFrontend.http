@@ -1,0 +1,6 @@
+@DaprFrontend_HostAddress = http://localhost:5186
+
+GET {{DaprFrontend_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
